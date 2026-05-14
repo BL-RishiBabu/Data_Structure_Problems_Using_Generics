@@ -54,6 +54,18 @@ public class LinkedListMain {
             list.head = list.head.next;
         }
     }
+
+    public static <T> void popLast(LinkedList<T> list) {
+        if (list.head == null || list.head.next == null) {
+            list.head = null;
+            return;
+        }
+        Node<T> temp = list.head;
+        while (temp.next.next != null) {
+            temp = temp.next;
+        }
+        temp.next = null;
+    }
 }
 
 class Node<T> {
