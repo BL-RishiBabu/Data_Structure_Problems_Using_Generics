@@ -1,0 +1,51 @@
+public class LinkedListMain {
+    public static void main(String[] args) {
+        LinkedList<Integer> uc1List = new LinkedList<>();
+        uc1List.head = new Node<>(56);
+        uc1List.head.next = new Node<>(30);
+        uc1List.head.next.next = new Node<>(70);
+        System.out.print("UC 1 Sequence: "); uc1List.show();
+    }
+
+    public static <T> void addNode(LinkedList<T> list, T data) {
+        Node<T> newNode = new Node<>(data);
+        if (list.head != null) newNode.next = list.head;
+        list.head = newNode;
+    }
+
+    public static <T> void appendNode(LinkedList<T> list, T data) {
+        Node<T> newNode = new Node<>(data);
+        if (list.head == null) {
+            list.head = newNode;
+            list.tail = newNode;
+        } else {
+            list.tail.next = newNode;
+            list.tail = newNode;
+        }
+    }
+}
+
+class Node<T> {
+    T data;
+    Node<T> next;
+
+    public Node(T data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class LinkedList<T> {
+    Node<T> head;
+    Node<T> tail;
+
+    // Display the list
+    public void show() {
+        Node<T> temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + (temp.next != null ? " -> " : ""));
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
