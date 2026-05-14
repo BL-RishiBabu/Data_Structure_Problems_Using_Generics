@@ -5,6 +5,12 @@ public class LinkedListMain {
         uc1List.head.next = new Node<>(30);
         uc1List.head.next.next = new Node<>(70);
         System.out.print("UC 1 Sequence: "); uc1List.show();
+
+        LinkedList<Integer> uc2List = new LinkedList<>();
+        addNode(uc2List, 70);
+        addNode(uc2List, 30);
+        addNode(uc2List, 56);
+        System.out.print("UC 2 Sequence: "); uc2List.show();
     }
 
     public static <T> void addNode(LinkedList<T> list, T data) {
