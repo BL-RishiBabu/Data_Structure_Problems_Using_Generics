@@ -48,6 +48,12 @@ public class LinkedListMain {
             temp = temp.next;
         }
     }
+
+    public static <T> void pop(LinkedList<T> list) {
+        if (list.head != null) {
+            list.head = list.head.next;
+        }
+    }
 }
 
 class Node<T> {
