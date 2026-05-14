@@ -11,6 +11,12 @@ public class LinkedListMain {
         addNode(uc2List, 30);
         addNode(uc2List, 56);
         System.out.print("UC 2 Sequence: "); uc2List.show();
+
+        LinkedList<Integer> uc3List = new LinkedList<>();
+        appendNode(uc3List, 56);
+        appendNode(uc3List, 30);
+        appendNode(uc3List, 70);
+        System.out.print("UC 3 Sequence: "); uc3List.show();
     }
 
     public static <T> void addNode(LinkedList<T> list, T data) {
