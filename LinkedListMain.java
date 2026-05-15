@@ -66,6 +66,15 @@ public class LinkedListMain {
         }
         temp.next = null;
     }
+
+    public static <T> Node<T> search(LinkedList<T> list, T key) {
+        Node<T> temp = list.head;
+        while (temp != null) {
+            if (temp.data.equals(key)) return temp;
+            temp = temp.next;
+        }
+        return null;
+    }
 }
 
 class Node<T> {
