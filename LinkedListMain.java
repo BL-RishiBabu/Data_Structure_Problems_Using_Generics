@@ -47,6 +47,16 @@ public class LinkedListMain {
             list.tail = newNode;
         }
     }
+
+    public static <T> int size(LinkedList<T> list) {
+        int count = 0;
+        Node<T> temp = list.head;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
 }
 
 class Node<T> {
