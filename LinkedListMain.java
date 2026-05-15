@@ -1,28 +1,40 @@
 public class LinkedListMain {
     public static void main(String[] args) {
-        LinkedList<Integer> uc1List = new LinkedList<>();
-        uc1List.head = new Node<>(56);
-        uc1List.head.next = new Node<>(30);
-        uc1List.head.next.next = new Node<>(70);
-        System.out.print("UC 1 Sequence: "); uc1List.show();
+        LinkedList<Integer> list = new LinkedList<>();
+        appendNode(list, 56);
+        appendNode(list, 30);
+        appendNode(list, 70);
 
-        LinkedList<Integer> uc2List = new LinkedList<>();
-        addNode(uc2List, 70);
-        addNode(uc2List, 30);
-        addNode(uc2List, 56);
-        System.out.print("UC 2 Sequence: "); uc2List.show();
+        System.out.print("Before UC 8 Insertion: ");
+        list.show();
 
-        LinkedList<Integer> uc3List = new LinkedList<>();
-        appendNode(uc3List, 56);
-        appendNode(uc3List, 30);
-        appendNode(uc3List, 70);
-        System.out.print("UC 3 Sequence: "); uc3List.show();
+        Node<Integer> nodeToInsertAfter = search(list, 30);
+
+        if (nodeToInsertAfter != null) {
+            insertAfter(nodeToInsertAfter, 40);
+        }
+
+        System.out.print("After UC 8 Insertion: ");
+        list.show();
     }
 
-    public static <T> void addNode(LinkedList<T> list, T data) {
+    public static <T> void insertAfter(Node<T> prevNode, T data) {
+        if (prevNode == null) {
+            System.out.println("Previous node cannot be null");
+            return;
+        }
         Node<T> newNode = new Node<>(data);
-        if (list.head != null) newNode.next = list.head;
-        list.head = newNode;
+        newNode.next = prevNode.next;
+        prevNode.next = newNode;
+    }
+
+    public static <T> Node<T> search(LinkedList<T> list, T key) {
+        Node<T> temp = list.head;
+        while (temp != null) {
+            if (temp.data.equals(key)) return temp;
+            temp = temp.next;
+        }
+        return null;
     }
 
     public static <T> void appendNode(LinkedList<T> list, T data) {
@@ -34,46 +46,6 @@ public class LinkedListMain {
             list.tail.next = newNode;
             list.tail = newNode;
         }
-    }
-
-    public static <T> void insertBetween(LinkedList<T> list, T before, T after, T data) {
-        Node<T> temp = list.head;
-        while (temp != null) {
-            if (temp.data.equals(before) && temp.next.data.equals(after)) {
-                Node<T> newNode = new Node<>(data);
-                newNode.next = temp.next;
-                temp.next = newNode;
-                break;
-            }
-            temp = temp.next;
-        }
-    }
-
-    public static <T> void pop(LinkedList<T> list) {
-        if (list.head != null) {
-            list.head = list.head.next;
-        }
-    }
-
-    public static <T> void popLast(LinkedList<T> list) {
-        if (list.head == null || list.head.next == null) {
-            list.head = null;
-            return;
-        }
-        Node<T> temp = list.head;
-        while (temp.next.next != null) {
-            temp = temp.next;
-        }
-        temp.next = null;
-    }
-
-    public static <T> Node<T> search(LinkedList<T> list, T key) {
-        Node<T> temp = list.head;
-        while (temp != null) {
-            if (temp.data.equals(key)) return temp;
-            temp = temp.next;
-        }
-        return null;
     }
 }
 
@@ -91,7 +63,6 @@ class LinkedList<T> {
     Node<T> head;
     Node<T> tail;
 
-    // Display the list
     public void show() {
         Node<T> temp = head;
         while (temp != null) {
